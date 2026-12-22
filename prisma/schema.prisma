@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
 }
 
 enum UserRole {
@@ -26,18 +26,18 @@ model User {
   senhaHash String
   role      UserRole      @default(CLIENT)
   appointments Appointment[]
-  createdAt DateTime      @default(now()) @db.Timestamptz(3)
-  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 
   @@index([role])
 }
 
 model AuthRateLimit {
   key              String   @id
-  windowStartedAt  DateTime @db.Timestamptz(3)
+  windowStartedAtMs Int
   attempts         Int      @default(0)
 
-  @@index([windowStartedAt])
+  @@index([windowStartedAtMs])
 }
 
 model Barber {
@@ -46,20 +46,20 @@ model Barber {
   ativo          Boolean         @default(true)
   appointments   Appointment[]
   workingHours   WorkingHours[]
-  createdAt      DateTime        @default(now()) @db.Timestamptz(3)
-  updatedAt      DateTime        @updatedAt @db.Timestamptz(3)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
 }
 
 model Service {
   id              String        @id @default(cuid())
   nome            String
   descricao       String?
-  preco           Decimal       @db.Decimal(10, 2)
+  preco           Decimal
   duracaoMinutos  Int
   ativo           Boolean       @default(true)
   appointments    Appointment[]
-  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
-  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([ativo])
 }
@@ -69,14 +69,14 @@ model Appointment {
   userId    String
   barberId  String
   serviceId String
-  inicio    DateTime          @db.Timestamptz(3)
-  fim       DateTime          @db.Timestamptz(3)
+  inicio    DateTime
+  fim       DateTime
   status    AppointmentStatus @default(PENDING)
   user      User              @relation(fields: [userId], references: [id], onDelete: Restrict)
   barber    Barber            @relation(fields: [barberId], references: [id], onDelete: Restrict)
   service   Service           @relation(fields: [serviceId], references: [id], onDelete: Restrict)
-  createdAt DateTime          @default(now()) @db.Timestamptz(3)
-  updatedAt DateTime          @updatedAt @db.Timestamptz(3)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
 
   @@index([userId, inicio])
   @@index([barberId, inicio, fim])
@@ -87,11 +87,11 @@ model Product {
   id          String   @id @default(cuid())
   nome        String
   descricao   String?
-  preco       Decimal  @db.Decimal(10, 2)
+  preco       Decimal
   fotoUrl     String?
   ativo       Boolean  @default(true)
-  createdAt   DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@index([ativo])
 }
@@ -100,7 +100,7 @@ model GalleryPhoto {
   id        String   @id @default(cuid())
   caminho   String
   legenda   String?
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  createdAt DateTime @default(now())
 }
 
 model WorkingHours {

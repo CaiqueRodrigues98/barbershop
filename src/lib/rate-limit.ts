@@ -54,24 +54,25 @@ export async function consumeRateLimit(
   windowMs = RATE_LIMIT_WINDOW_MS,
 ): Promise<{ allowed: boolean; retryAfterSeconds: number }> {
   const key = hashRateLimitKey(namespace, value);
+  const now = Date.now();
   const rows = await prisma.$queryRaw<
-    Array<{ attempts: number; windowStartedAt: Date }>
+    Array<{ attempts: number; windowStartedAtMs: number }>
   >`
-    INSERT INTO "AuthRateLimit" ("key", "windowStartedAt", "attempts")
-    VALUES (${key}, NOW(), 1)
+    INSERT INTO "AuthRateLimit" ("key", "windowStartedAtMs", "attempts")
+    VALUES (${key}, ${now}, 1)
     ON CONFLICT ("key") DO UPDATE
     SET
       "attempts" = CASE
-        WHEN "AuthRateLimit"."windowStartedAt" <= NOW() - (${windowMs} * INTERVAL '1 millisecond')
+        WHEN "AuthRateLimit"."windowStartedAtMs" <= ${now - windowMs}
         THEN 1
         ELSE "AuthRateLimit"."attempts" + 1
       END,
-      "windowStartedAt" = CASE
-        WHEN "AuthRateLimit"."windowStartedAt" <= NOW() - (${windowMs} * INTERVAL '1 millisecond')
-        THEN NOW()
-        ELSE "AuthRateLimit"."windowStartedAt"
+      "windowStartedAtMs" = CASE
+        WHEN "AuthRateLimit"."windowStartedAtMs" <= ${now - windowMs}
+        THEN ${now}
+        ELSE "AuthRateLimit"."windowStartedAtMs"
       END
-    RETURNING "attempts", "windowStartedAt"
+    RETURNING "attempts", "windowStartedAtMs"
   `;
 
   const bucket = rows[0];
@@ -79,19 +80,18 @@ export async function consumeRateLimit(
     throw new Error("Não foi possível atualizar o limite de tentativas.");
   }
 
-  const now = Date.now();
   if (now - lastCleanupAt >= RATE_LIMIT_CLEANUP_INTERVAL_MS) {
     lastCleanupAt = now;
     await prisma.authRateLimit.deleteMany({
       where: {
-        windowStartedAt: {
-          lt: new Date(now - RATE_LIMIT_RETENTION_MS),
+        windowStartedAtMs: {
+          lt: now - RATE_LIMIT_RETENTION_MS,
         },
       },
     });
   }
 
-  const expiresAt = bucket.windowStartedAt.getTime() + windowMs;
+  const expiresAt = bucket.windowStartedAtMs + windowMs;
   return {
     allowed: bucket.attempts <= limit,
     retryAfterSeconds: Math.max(1, Math.ceil((expiresAt - Date.now()) / 1000)),

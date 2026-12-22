@@ -25,7 +25,10 @@ function isSameOrigin(request: Request): boolean {
 }
 
 function isAppointmentOverlap(error: unknown): boolean {
-  if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== "P2004") {
+  if (
+    !(error instanceof Prisma.PrismaClientKnownRequestError) ||
+    (error.code !== "P2004" && error.code !== "P2003")
+  ) {
     return false;
   }
 
@@ -80,19 +83,6 @@ export async function POST(request: Request) {
 
   try {
     const appointment = await prisma.$transaction(async (transaction) => {
-      await transaction.$queryRaw`
-        SELECT "id" FROM "Service" WHERE "id" = ${parsed.data.serviceId} FOR SHARE
-      `;
-      await transaction.$queryRaw`
-        SELECT "id" FROM "Barber" WHERE "id" = ${parsed.data.barberId} FOR SHARE
-      `;
-      await transaction.$queryRaw`
-        SELECT "id" FROM "WorkingHours"
-        WHERE "barberId" = ${parsed.data.barberId}
-          AND "diaSemana" = ${new Date(`${date}T00:00:00.000Z`).getUTCDay()}
-        FOR SHARE
-      `;
-
       const slots = await getAvailableSlots(
         {
           serviceId: parsed.data.serviceId,
@@ -112,10 +102,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const [{ now }] = await transaction.$queryRaw<Array<{ now: Date }>>`
-        SELECT clock_timestamp() AS "now"
-      `;
-      if (slot.inicio <= now) {
+      if (slot.inicio <= new Date()) {
         throw new SchedulingError(
           "Esse horário já passou. Escolha um horário futuro.",
           "UNAVAILABLE_SLOT",
