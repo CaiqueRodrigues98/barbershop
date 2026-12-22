@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CLIENT
+  ADMIN
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELED
+  DONE
+}
+
+model User {
+  id        String        @id @default(cuid())
+  nome      String
+  email     String        @unique
+  telefone  String?
+  senhaHash String
+  role      UserRole      @default(CLIENT)
+  appointments Appointment[]
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([role])
+}
+
+model AuthRateLimit {
+  key              String   @id
+  windowStartedAt  DateTime @db.Timestamptz(3)
+  attempts         Int      @default(0)
+
+  @@index([windowStartedAt])
+}
+
+model Barber {
+  id             String          @id @default(cuid())
+  nome           String
+  ativo          Boolean         @default(true)
+  appointments   Appointment[]
+  workingHours   WorkingHours[]
+  createdAt      DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime        @updatedAt @db.Timestamptz(3)
+}
+
+model Service {
+  id              String        @id @default(cuid())
+  nome            String
+  descricao       String?
+  preco           Decimal       @db.Decimal(10, 2)
+  duracaoMinutos  Int
+  ativo           Boolean       @default(true)
+  appointments    Appointment[]
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+
+  @@index([ativo])
+}
+
+model Appointment {
+  id        String            @id @default(cuid())
+  userId    String
+  barberId  String
+  serviceId String
+  inicio    DateTime          @db.Timestamptz(3)
+  fim       DateTime          @db.Timestamptz(3)
+  status    AppointmentStatus @default(PENDING)
+  user      User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  barber    Barber            @relation(fields: [barberId], references: [id], onDelete: Restrict)
+  service   Service           @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  createdAt DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime          @updatedAt @db.Timestamptz(3)
+
+  @@index([userId, inicio])
+  @@index([barberId, inicio, fim])
+  @@index([status, inicio])
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  nome        String
+  descricao   String?
+  preco       Decimal  @db.Decimal(10, 2)
+  fotoUrl     String?
+  ativo       Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([ativo])
+}
+
+model GalleryPhoto {
+  id        String   @id @default(cuid())
+  caminho   String
+  legenda   String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model WorkingHours {
+  id           String   @id @default(cuid())
+  barberId     String
+  diaSemana    Int
+  inicioMinuto Int?
+  fimMinuto    Int?
+  folga        Boolean  @default(false)
+  barber       Barber   @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  @@unique([barberId, diaSemana])
+}
