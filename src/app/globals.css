@@ -420,59 +420,281 @@ section {
 }
 
 .contato {
-  padding: 3rem 2rem;
+  padding: clamp(7rem, 11vw, 12rem) clamp(2rem, 6vw, 8rem);
+  background:
+    radial-gradient(ellipse at 10% 15%, rgba(198, 161, 98, 0.1), transparent 38%),
+    #10100f;
   color: #fff;
-  text-align: center;
+  text-align: left;
 }
 
-.contato-titulo {
-  margin-bottom: 2rem;
+.contact-shell {
+  width: min(100%, 116rem);
+  margin: 0 auto;
+}
+
+.contact-heading {
+  max-width: 76rem;
+  margin-bottom: 4.5rem;
+}
+
+.contact-eyebrow,
+.contact-panel-kicker {
+  margin: 0;
   color: var(--main-color);
-  font-size: 4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-.formulario-contato {
-  max-width: 450px;
-  margin: 2rem auto;
-  padding: 3rem;
-  border: var(--border);
-  border-radius: 5px;
-  background-color: var(--bg);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+.contato-titulo {
+  max-width: 76rem;
+  margin: 1.2rem 0 1.6rem;
+  color: #fff;
+  font-size: clamp(3.4rem, 5vw, 5.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-transform: none;
 }
 
-.grupo-form {
+.contact-intro {
+  max-width: 66rem;
+  margin: 0;
+  color: #c8c5bd;
+  font-size: 1.8rem;
+  line-height: 1.7;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2.4rem;
+  align-items: stretch;
+}
+
+.contact-panel {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  padding: clamp(2.4rem, 4vw, 4.2rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(145deg, rgba(198, 161, 98, 0.12), transparent 58%),
+    #191917;
+}
+
+.contact-panel h3 {
+  max-width: 48rem;
+  margin: 2rem 0 1.4rem;
+  font-size: clamp(2.5rem, 3vw, 3.4rem);
+  line-height: 1.2;
+}
+
+.contact-panel-copy {
+  max-width: 48rem;
+  margin: 0;
+  color: #bcb9b1;
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+.contact-quick-links {
+  display: grid;
+  margin-top: 2.8rem;
+}
+
+.contact-quick-links a {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) 2rem;
   gap: 1rem;
   align-items: center;
-  margin-bottom: 1.5rem;
-  padding: 1rem;
+  padding: 1.8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.contact-quick-links a:hover {
+  border-color: rgba(198, 161, 98, 0.55);
+  color: var(--main-color);
+}
+
+.contact-link-index {
+  color: var(--main-color);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.contact-link-text {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.contact-link-text strong {
+  font-size: 1.6rem;
+}
+
+.contact-link-text small {
+  color: #aaa79f;
+  font-size: 1.35rem;
+}
+
+.contact-link-arrow {
+  justify-self: end;
+  font-size: 1.8rem;
+}
+
+.contact-panel-footer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 2.4rem;
+  color: #d3d0c8;
+}
+
+.contact-panel-footer p {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.contact-footer-mark {
+  color: var(--main-color);
+  font-size: 2rem;
+}
+
+.formulario-contato {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(2.4rem, 4vw, 4.2rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.4rem;
+  background: #191917;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.18);
+}
+
+.contact-form-heading,
+.contact-field-wide,
+.contact-privacy,
+.botao-form,
+.contact-feedback,
+.contact-whatsapp-link {
+  grid-column: 1 / -1;
+}
+
+.contact-form-heading h3 {
+  margin: 0.8rem 0;
+  font-size: 2.8rem;
+}
+
+.contact-form-heading > p:last-child {
+  margin: 0;
+  color: #bcb9b1;
+  font-size: 1.5rem;
+}
+
+.contact-field {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+  color: #e8e5de;
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 
 .campo-form {
   width: 100%;
-  padding: 1rem;
-  border: var(--border);
-  border-radius: 5px;
-  background-color: #fff;
-  color: #000;
-  font-size: 1.6rem;
+  min-height: 5.2rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.6rem;
+  background-color: #111110;
+  color: #fff;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 400;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.campo-form:focus {
+  border-color: var(--main-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(198, 161, 98, 0.16);
 }
 
 .campo-form::placeholder {
-  color: #777;
+  color: #85827b;
+}
+
+textarea.campo-form {
+  min-height: 15rem;
+  resize: vertical;
+}
+
+.contact-privacy {
+  margin: 0;
+  color: #aaa79f;
+  font-size: 1.3rem;
+  line-height: 1.6;
 }
 
 .botao-form {
-  margin: 1rem 0;
-  padding: 1rem 3rem;
-  border-radius: 5px;
+  display: inline-flex;
+  justify-content: center;
+  gap: 1rem;
+  align-items: center;
+  min-height: 5.4rem;
+  margin: 0;
+  padding: 1.2rem 2rem;
+  border: 1px solid var(--main-color);
+  border-radius: 0.6rem;
   background-color: var(--main-color);
   color: #fff;
   cursor: pointer;
-  font-size: 2.2rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.botao-form:hover {
+  transform: translateY(-1px);
+  background-color: #a88147;
+}
+
+.botao-form:focus-visible,
+.contact-whatsapp-link:focus-visible,
+.contact-quick-links a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.contact-feedback {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+.contact-feedback[data-state="error"] {
+  color: #ffaaa3;
+}
+
+.contact-feedback[data-state="success"] {
+  color: #b9dfb1;
+}
+
+.contact-whatsapp-link {
+  justify-self: start;
+  color: var(--main-color);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
 }
 
 .footer {
@@ -825,9 +1047,24 @@ section {
     font-size: 1.6rem;
   }
 
-  .title,
-  .contato-titulo {
+  .title {
     font-size: 3rem;
+  }
+
+  .contato {
+    padding: 7rem 2rem;
+  }
+
+  .contact-heading {
+    margin-bottom: 3rem;
+  }
+
+  .contato-titulo {
+    font-size: clamp(3.2rem, 9vw, 4.6rem);
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
   }
 
   .box-container {
@@ -835,11 +1072,17 @@ section {
   }
 
   .formulario-contato {
+    grid-template-columns: 1fr;
     padding: 2rem;
   }
 
-  .campo-form {
-    font-size: 1.5rem;
+  .contact-form-heading,
+  .contact-field-wide,
+  .contact-privacy,
+  .botao-form,
+  .contact-feedback,
+  .contact-whatsapp-link {
+    grid-column: 1;
   }
 
   .localizacao iframe {
