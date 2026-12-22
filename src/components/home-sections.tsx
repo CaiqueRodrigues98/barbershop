@@ -49,8 +49,8 @@ export function HeroSection({ demoMode = false }: { demoMode?: boolean }) {
               : "Um espaço para cuidar do visual com atenção aos detalhes. Escolha seu serviço e agende online no horário que funciona para você."}
           </p>
           <div className="hero-actions">
-            <Link href={demoMode ? "#servicos" : "/agendar"} className="btn">
-              {demoMode ? "Ver serviços" : "Agendar horário"}{" "}
+            <Link href="/agendar" className="btn">
+              {demoMode ? "Ver prévia do agendamento" : "Agendar horário"}{" "}
               <span aria-hidden="true">→</span>
             </Link>
             <a href="#servicos" className="hero-secondary-link">
