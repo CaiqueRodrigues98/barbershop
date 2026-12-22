@@ -1,7 +1,10 @@
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaClient } from "@prisma/client";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl =
+  process.env.VERCEL === "1"
+    ? "file:/tmp/barbershop-preview.db"
+    : process.env.DATABASE_URL;
 
 if (!databaseUrl) {
   throw new Error("A variável DATABASE_URL não foi definida.");

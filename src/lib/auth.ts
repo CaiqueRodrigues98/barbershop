@@ -17,7 +17,7 @@ type CredentialsAuthorize = NonNullable<
   Parameters<typeof CredentialsProvider>[0]["authorize"]
 >;
 
-if (!nextAuthSecret) {
+if (!nextAuthSecret && process.env.VERCEL !== "1") {
   throw new Error("A variável NEXTAUTH_SECRET não foi definida.");
 }
 
