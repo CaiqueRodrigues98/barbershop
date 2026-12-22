@@ -11,11 +11,7 @@ const navigation = [
   ["Entrar", "/login"],
 ];
 
-export function SiteHeader({ demoMode = false }: { demoMode?: boolean }) {
-  const links = demoMode
-    ? navigation.filter(([, href]) => href !== "/agendar" && href !== "/login")
-    : navigation;
-
+export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -31,7 +27,7 @@ export function SiteHeader({ demoMode = false }: { demoMode?: boolean }) {
           <span className="logo-wordmark">Barbearia Shop</span>
         </a>
         <nav className="navbar" aria-label="Navegação principal">
-          {links.map(([label, href]) => (
+          {navigation.map(([label, href]) => (
             <a
               key={href}
               href={href}

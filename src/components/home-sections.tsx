@@ -157,14 +157,13 @@ export function ServicesSection({
             <p className="price">{service.price}</p>
             <p>{service.description}</p>
             <p className="service-duration">Duração estimada: {service.duration} min</p>
-            {!demoMode && (
-              <Link
-                className="service-booking-link"
-                href={`/agendar?serviceId=${encodeURIComponent(service.id)}`}
-              >
-                Agendar este serviço <span aria-hidden="true">→</span>
-              </Link>
-            )}
+            <Link
+              className="service-booking-link"
+              href={`/agendar?serviceId=${encodeURIComponent(service.id)}`}
+            >
+              {demoMode ? "Ver prévia do agendamento" : "Agendar este serviço"}{" "}
+              <span aria-hidden="true">→</span>
+            </Link>
           </article>
         ))}
       </div>

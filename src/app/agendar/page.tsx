@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DemoPreview } from "@/components/demo-preview";
 import { BookingForm } from "@/components/booking-form";
-import { getAuthenticatedUser } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +23,15 @@ export default async function BookingPage({
 }: {
   searchParams: Promise<{ serviceId?: string | string[] }>;
 }) {
+  const { serviceId: requestedServiceId } = await searchParams;
+  if (process.env.VERCEL === "1") {
+    return <DemoPreview mode="booking" serviceId={requestedServiceId} />;
+  }
+
+  const [{ getAuthenticatedUser }, { prisma }] = await Promise.all([
+    import("@/lib/auth"),
+    import("@/lib/prisma"),
+  ]);
   const user = await getAuthenticatedUser();
   if (!user) {
     redirect("/login?callbackUrl=%2Fagendar");
@@ -49,7 +57,6 @@ export default async function BookingPage({
       select: { id: true, nome: true },
     }),
   ]);
-  const { serviceId: requestedServiceId } = await searchParams;
   const initialServiceId =
     typeof requestedServiceId === "string" &&
     services.some((service) => service.id === requestedServiceId)

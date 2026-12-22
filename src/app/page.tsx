@@ -94,7 +94,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <SiteHeader demoMode={demoMode} />
+      <SiteHeader />
       <main className="min-h-screen">
         <HeroSection demoMode={demoMode} />
         <AboutSection />

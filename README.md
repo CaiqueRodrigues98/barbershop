@@ -56,6 +56,7 @@ de dados de produção apropriado.
 
 ## Prévia na Vercel
 
-A Vercel publica a home como uma prévia visual com o catálogo de exemplo. O
-SQLite é local e não oferece persistência no ambiente serverless; por isso, o
-login e os agendamentos devem ser testados executando a aplicação localmente.
+A Vercel mostra o catálogo de exemplo e mantém as abas de acesso e agendamento
+para navegar por telas demonstrativas. Essas telas são somente leitura e não
+criam contas nem reservas. O SQLite é local e não oferece persistência no
+ambiente serverless; teste o fluxo funcional executando a aplicação localmente.
