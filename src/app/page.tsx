@@ -8,22 +8,27 @@ import {
 import { ContactSection } from "@/components/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { prisma } from "@/lib/prisma";
+import { serviceCatalog } from "@/lib/service-catalog";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const activeServices = await prisma.service.findMany({
-    where: { ativo: true },
-    orderBy: { nome: "asc" },
-    select: {
-      id: true,
-      nome: true,
-      descricao: true,
-      preco: true,
-      duracaoMinutos: true,
-    },
-  });
+  const demoMode = process.env.VERCEL === "1";
+  const activeServices = demoMode
+    ? serviceCatalog
+    : await (
+        await import("@/lib/prisma")
+      ).prisma.service.findMany({
+        where: { ativo: true },
+        orderBy: { nome: "asc" },
+        select: {
+          id: true,
+          nome: true,
+          descricao: true,
+          preco: true,
+          duracaoMinutos: true,
+        },
+      });
 
   const serviceImages: Record<string, { src: string; alt: string }> = {
     "corte masculino": {
@@ -89,11 +94,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader demoMode={demoMode} />
       <main className="min-h-screen">
-        <HeroSection />
+        <HeroSection demoMode={demoMode} />
         <AboutSection />
-        <ServicesSection services={services} />
+        <ServicesSection services={services} demoMode={demoMode} />
         <GallerySection />
         <LocationSection />
         <ContactSection />

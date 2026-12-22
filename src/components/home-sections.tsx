@@ -32,7 +32,7 @@ const clientBenefits = [
   },
 ];
 
-export function HeroSection() {
+export function HeroSection({ demoMode = false }: { demoMode?: boolean }) {
   return (
     <section className="home-container" id="inicio">
       <div className="section-inner hero-inner">
@@ -44,21 +44,33 @@ export function HeroSection() {
             <span>no seu tempo.</span>
           </h1>
           <p>
-            Um espaço para cuidar do visual com atenção aos detalhes. Escolha seu serviço e
-            agende online no horário que funciona para você.
+            {demoMode
+              ? "Conheça uma prévia da experiência digital da Barbearia Shop e explore os serviços de demonstração."
+              : "Um espaço para cuidar do visual com atenção aos detalhes. Escolha seu serviço e agende online no horário que funciona para você."}
           </p>
           <div className="hero-actions">
-            <Link href="/agendar" className="btn">
-              Agendar horário <span aria-hidden="true">→</span>
+            <Link href={demoMode ? "#servicos" : "/agendar"} className="btn">
+              {demoMode ? "Ver serviços" : "Agendar horário"}{" "}
+              <span aria-hidden="true">→</span>
             </Link>
             <a href="#servicos" className="hero-secondary-link">
               Explorar serviços
             </a>
           </div>
           <ul className="hero-highlights" aria-label="Vantagens">
-            <li>Horários disponíveis em tempo real</li>
-            <li>Solicitação de agendamento online</li>
-            <li>Mais praticidade no seu dia</li>
+            {demoMode ? (
+              <>
+                <li>Catálogo visual de demonstração</li>
+                <li>Valores e durações ilustrativos</li>
+                <li>Agendamentos disponíveis na versão local</li>
+              </>
+            ) : (
+              <>
+                <li>Horários disponíveis em tempo real</li>
+                <li>Solicitação de agendamento online</li>
+                <li>Mais praticidade no seu dia</li>
+              </>
+            )}
           </ul>
         </div>
       </div>
@@ -106,7 +118,13 @@ export function AboutSection() {
   );
 }
 
-export function ServicesSection({ services }: { services: ServiceCardItem[] }) {
+export function ServicesSection({
+  services,
+  demoMode = false,
+}: {
+  services: ServiceCardItem[];
+  demoMode?: boolean;
+}) {
   return (
     <section className="servicos section-inner" id="servicos">
       <h2 className="title">
@@ -117,8 +135,9 @@ export function ServicesSection({ services }: { services: ServiceCardItem[] }) {
         serviço antes de agendar.
       </p>
       <p className="service-prices-note">
-        Serviços, preços e durações são exemplos de demonstração. Personalize o catálogo para cada
-        barbearia antes de publicar.
+        {demoMode
+          ? "Prévia visual: estes serviços são exemplos. Para testar cadastro e agendamentos, execute a versão local com SQLite."
+          : "Serviços, preços e durações são exemplos de demonstração. Personalize o catálogo para cada barbearia antes de publicar."}
       </p>
       <div className="box-container">
         {services.length === 0 && (
@@ -138,12 +157,14 @@ export function ServicesSection({ services }: { services: ServiceCardItem[] }) {
             <p className="price">{service.price}</p>
             <p>{service.description}</p>
             <p className="service-duration">Duração estimada: {service.duration} min</p>
-            <Link
-              className="service-booking-link"
-              href={`/agendar?serviceId=${encodeURIComponent(service.id)}`}
-            >
-              Agendar este serviço <span aria-hidden="true">→</span>
-            </Link>
+            {!demoMode && (
+              <Link
+                className="service-booking-link"
+                href={`/agendar?serviceId=${encodeURIComponent(service.id)}`}
+              >
+                Agendar este serviço <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </article>
         ))}
       </div>

@@ -53,3 +53,9 @@ execute `npm run db:setup` novamente.
 Esta configuração é voltada à demonstração local. Para publicar a aplicação
 para uso real por várias empresas ou instâncias, escolha e configure um banco
 de dados de produção apropriado.
+
+## Prévia na Vercel
+
+A Vercel publica a home como uma prévia visual com o catálogo de exemplo. O
+SQLite é local e não oferece persistência no ambiente serverless; por isso, o
+login e os agendamentos devem ser testados executando a aplicação localmente.
