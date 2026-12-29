@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import {
+  availabilityQuerySchema,
+  createAppointmentSchema,
+} from "@/schemas/appointments";
 
 type BookingService = {
   id: string;
@@ -48,16 +52,25 @@ export function BookingForm({
     serviceId && barberId && date
       ? `${serviceId}:${barberId}:${date}:${refreshKey}`
       : "";
+  const availability = useMemo(() => {
+    if (!serviceId || !barberId || !date) {
+      return null;
+    }
+
+    return availabilityQuerySchema.safeParse({ serviceId, barberId, date });
+  }, [serviceId, barberId, date]);
   const [loadedRequestKey, setLoadedRequestKey] = useState("");
-  const isLoadingSlots = Boolean(requestKey && loadedRequestKey !== requestKey);
+  const isLoadingSlots = Boolean(
+    requestKey && availability?.success && loadedRequestKey !== requestKey,
+  );
 
   useEffect(() => {
-    if (!requestKey) {
+    if (!requestKey || !availability?.success) {
       return;
     }
 
     const controller = new AbortController();
-    const query = new URLSearchParams({ serviceId, barberId, date });
+    const query = new URLSearchParams(availability.data);
 
     fetch(`/api/appointments/availability?${query}`, {
       cache: "no-store",
@@ -89,7 +102,7 @@ export function BookingForm({
       });
 
     return () => controller.abort();
-  }, [serviceId, barberId, date, refreshKey, requestKey]);
+  }, [availability, refreshKey, requestKey]);
 
   function resetAvailability() {
     setSlots([]);
@@ -109,12 +122,22 @@ export function BookingForm({
       return;
     }
 
+    const parsed = createAppointmentSchema.safeParse({
+      serviceId,
+      barberId,
+      inicio: selectedStart,
+    });
+    if (!parsed.success) {
+      setMessage(parsed.error.issues[0]?.message ?? "Confira os dados do agendamento.");
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const response = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ serviceId, barberId, inicio: selectedStart }),
+        body: JSON.stringify(parsed.data),
       });
       const result: {
         message?: string;
@@ -205,6 +228,11 @@ export function BookingForm({
         <legend>Horários disponíveis</legend>
         {!serviceId || !barberId ? (
           <p>Selecione um serviço e um barbeiro para consultar os horários.</p>
+        ) : !availability?.success ? (
+          <p>
+            {availability?.error.issues[0]?.message ??
+              "Confira o serviço, o barbeiro e a data selecionados."}
+          </p>
         ) : isLoadingSlots ? (
           <p>Consultando horários...</p>
         ) : slots.length === 0 ? (

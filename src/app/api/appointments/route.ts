@@ -43,14 +43,6 @@ export async function POST(request: Request) {
     );
   }
 
-  const user = await getAuthenticatedUser();
-  if (!user || user.role !== "CLIENT") {
-    return NextResponse.json(
-      { message: "Entre na sua conta de cliente para agendar." },
-      { status: 401, headers: noStoreHeaders },
-    );
-  }
-
   let body: unknown;
   try {
     body = await request.json();
@@ -66,6 +58,14 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { message: parsed.error.issues[0]?.message ?? "Confira os dados informados." },
       { status: 400, headers: noStoreHeaders },
+    );
+  }
+
+  const user = await getAuthenticatedUser();
+  if (!user || user.role !== "CLIENT") {
+    return NextResponse.json(
+      { message: "Entre na sua conta de cliente para agendar." },
+      { status: 401, headers: noStoreHeaders },
     );
   }
 

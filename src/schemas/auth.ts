@@ -15,24 +15,35 @@ const passwordSchema = z
     message: "A senha deve ter no máximo 72 bytes.",
   });
 
+const phoneSchema = z
+  .string()
+  .trim()
+  .max(30, "O telefone deve ter no máximo 30 caracteres.")
+  .refine(
+    (telefone) =>
+      telefone === "" ||
+      (/^\+?[\d\s().-]{7,30}$/.test(telefone) &&
+        (telefone.match(/\d/g)?.length ?? 0) >= 7 &&
+        (telefone.match(/\d/g)?.length ?? 0) <= 15),
+    "Informe um telefone válido, com 7 a 15 dígitos.",
+  )
+  .optional()
+  .transform((telefone) => (telefone ? telefone : undefined));
+
 export const registerSchema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome.").max(100),
   email: emailSchema,
-  telefone: z
-    .string()
-    .trim()
-    .max(30, "O telefone deve ter no máximo 30 caracteres.")
-    .optional()
-    .transform((telefone) => (telefone ? telefone : undefined)),
+  telefone: phoneSchema,
   senha: passwordSchema.refine((password) => password.length >= 12, {
     message: "A senha deve ter pelo menos 12 caracteres.",
   }),
-});
+}).strict();
 
 export const registerFormSchema = registerSchema
   .extend({
-    confirmarSenha: z.string(),
+    confirmarSenha: z.string().max(256, "A confirmação deve ter no máximo 256 caracteres."),
   })
+  .strict()
   .refine((data) => data.senha === data.confirmarSenha, {
     message: "As senhas não conferem.",
     path: ["confirmarSenha"],
@@ -41,7 +52,7 @@ export const registerFormSchema = registerSchema
 export const loginSchema = z.object({
   email: emailSchema,
   senha: passwordSchema,
-});
+}).strict();
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

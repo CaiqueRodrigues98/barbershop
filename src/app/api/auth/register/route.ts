@@ -9,21 +9,6 @@ const noStoreHeaders = { "Cache-Control": "no-store" };
 
 export async function POST(request: Request) {
   try {
-    const ip = getClientIp(request.headers);
-    const ipLimit = await consumeRateLimit("register-ip", ip, 10);
-    if (!ipLimit.allowed) {
-      return NextResponse.json(
-        { message: "Muitas tentativas. Tente novamente mais tarde." },
-        {
-          status: 429,
-          headers: {
-            ...noStoreHeaders,
-            "Retry-After": String(ipLimit.retryAfterSeconds),
-          },
-        },
-      );
-    }
-
     let body: unknown;
     try {
       body = await request.json();
@@ -39,6 +24,21 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { message: parsed.error.issues[0]?.message ?? "Confira os dados informados." },
         { status: 400, headers: noStoreHeaders },
+      );
+    }
+
+    const ip = getClientIp(request.headers);
+    const ipLimit = await consumeRateLimit("register-ip", ip, 10);
+    if (!ipLimit.allowed) {
+      return NextResponse.json(
+        { message: "Muitas tentativas. Tente novamente mais tarde." },
+        {
+          status: 429,
+          headers: {
+            ...noStoreHeaders,
+            "Retry-After": String(ipLimit.retryAfterSeconds),
+          },
+        },
       );
     }
 

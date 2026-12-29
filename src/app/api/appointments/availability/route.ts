@@ -6,14 +6,6 @@ import { availabilityQuerySchema } from "@/schemas/appointments";
 const noStoreHeaders = { "Cache-Control": "no-store" };
 
 export async function GET(request: Request) {
-  const user = await getAuthenticatedUser();
-  if (!user || user.role !== "CLIENT") {
-    return NextResponse.json(
-      { message: "Entre na sua conta de cliente para consultar horários." },
-      { status: 401, headers: noStoreHeaders },
-    );
-  }
-
   const url = new URL(request.url);
   const parsed = availabilityQuerySchema.safeParse({
     serviceId: url.searchParams.get("serviceId"),
@@ -25,6 +17,14 @@ export async function GET(request: Request) {
     return NextResponse.json(
       { message: parsed.error.issues[0]?.message ?? "Confira os dados informados." },
       { status: 400, headers: noStoreHeaders },
+    );
+  }
+
+  const user = await getAuthenticatedUser();
+  if (!user || user.role !== "CLIENT") {
+    return NextResponse.json(
+      { message: "Entre na sua conta de cliente para consultar horários." },
+      { status: 401, headers: noStoreHeaders },
     );
   }
 

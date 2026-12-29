@@ -137,11 +137,24 @@ export function AuthForm({ mode }: AuthFormProps) {
             <>
               <label>
                 Nome
-                <input name="nome" autoComplete="name" minLength={2} maxLength={100} required />
+                <input
+                  name="nome"
+                  autoComplete="name"
+                  minLength={2}
+                  maxLength={100}
+                  required
+                />
               </label>
               <label>
                 Telefone <span>(opcional)</span>
-                <input name="telefone" type="tel" autoComplete="tel" maxLength={30} />
+                <input
+                  name="telefone"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={30}
+                  pattern="[+]?[0-9\\s().-]{7,30}"
+                  title="Use 7 a 15 dígitos; espaços, parênteses, pontos e hífens são permitidos."
+                />
               </label>
             </>
           )}
@@ -162,8 +175,12 @@ export function AuthForm({ mode }: AuthFormProps) {
               type="password"
               autoComplete={mode === "register" ? "new-password" : "current-password"}
               minLength={mode === "register" ? 12 : undefined}
+              maxLength={256}
               required
             />
+            {mode === "register" && (
+              <span>A senha deve ter pelo menos 12 caracteres e no máximo 72 bytes.</span>
+            )}
           </label>
           {mode === "register" && (
             <label>
@@ -173,6 +190,7 @@ export function AuthForm({ mode }: AuthFormProps) {
                 type="password"
                 autoComplete="new-password"
                 minLength={12}
+                maxLength={256}
                 required
               />
             </label>

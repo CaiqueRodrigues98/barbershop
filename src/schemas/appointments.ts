@@ -17,13 +17,13 @@ export const availabilityQuerySchema = z.object({
   serviceId: z.string().min(1).max(64),
   barberId: z.string().min(1).max(64),
   date: dateOnlySchema,
-});
+}).strict();
 
 export const createAppointmentSchema = z.object({
   serviceId: z.string().min(1).max(64),
   barberId: z.string().min(1).max(64),
   inicio: z.iso.datetime({ offset: true }),
-});
+}).strict();
 
 export type AvailabilityQuery = z.infer<typeof availabilityQuerySchema>;
 export type CreateAppointmentInput = z.infer<typeof createAppointmentSchema>;
