@@ -1,11 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const navigation = [
   ["Início", "#inicio"],
   ["Sobre", "#sobre"],
   ["Serviços", "#servicos"],
-  ["Galeria", "#galeria"],
-  ["Unidades", "#localizacao"],
+  ["Experiência", "#experiencia"],
+  ["Localização", "#localizacao"],
   ["Contato", "#contato"],
   ["Agendar", "/agendar"],
   ["Entrar", "/login"],
@@ -15,7 +16,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a href="#inicio" className="logo" aria-label="Barbearia Shop, início">
+        <Link href="/#inicio" className="logo" aria-label="Barbearia Shop, início">
           <Image
             src="/img/logo.png"
             alt=""
@@ -25,7 +26,7 @@ export function SiteHeader() {
             className="logo-img"
           />
           <span className="logo-wordmark">Barbearia Shop</span>
-        </a>
+        </Link>
         <nav className="navbar" aria-label="Navegação principal">
           {navigation.map(([label, href]) => (
             <a

@@ -1,6 +1,6 @@
 import {
   AboutSection,
-  GallerySection,
+  ExperienceSection,
   HeroSection,
   LocationSection,
   ServicesSection,
@@ -99,7 +99,7 @@ export default async function HomePage() {
         <HeroSection demoMode={demoMode} />
         <AboutSection />
         <ServicesSection services={services} demoMode={demoMode} />
-        <GallerySection />
+        <ExperienceSection demoMode={demoMode} />
         <LocationSection />
         <ContactSection />
       </main>
