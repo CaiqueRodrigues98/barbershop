@@ -26,6 +26,9 @@ export default async function ClientDashboardPage() {
         <Link href="/agendar" className="auth-submit booking-dashboard-link">
           Agendar horário
         </Link>
+        <Link href="/" className="dashboard-home-link">
+          Voltar à página inicial <span aria-hidden="true">→</span>
+        </Link>
         <SignOutButton />
       </section>
     </main>

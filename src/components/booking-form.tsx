@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
 type BookingService = {
@@ -41,6 +42,7 @@ export function BookingForm({
   const [selectedStart, setSelectedStart] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [appointmentCreated, setAppointmentCreated] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const requestKey =
     serviceId && barberId && date
@@ -93,12 +95,14 @@ export function BookingForm({
     setSlots([]);
     setSelectedStart("");
     setMessage("");
+    setAppointmentCreated(false);
     setLoadedRequestKey("");
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
+    setAppointmentCreated(false);
 
     if (!serviceId || !barberId || !selectedStart) {
       setMessage("Escolha o serviço, o barbeiro e um horário disponível.");
@@ -133,6 +137,7 @@ export function BookingForm({
       setMessage(
         `Agendamento solicitado para ${appointmentTime}, com ${result.appointment.barber.nome}.`,
       );
+      setAppointmentCreated(true);
       setSelectedStart("");
       setRefreshKey((key) => key + 1);
     } catch {
@@ -234,6 +239,12 @@ export function BookingForm({
         <p className="booking-message" role="status">
           {message}
         </p>
+      )}
+
+      {appointmentCreated && (
+        <Link href="/" className="booking-home-link">
+          Voltar à página inicial <span aria-hidden="true">→</span>
+        </Link>
       )}
 
       <button
